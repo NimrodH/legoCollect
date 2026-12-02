@@ -56,6 +56,21 @@
         const scaleFactor = 0.25;
         const scailingMenuModel = new BABYLON.Vector3(scaleFactor, scaleFactor, scaleFactor);
         var ground = null;
+        var movementLocked = true;
+
+        // Without a floor mesh the teleport ray has nowhere to land, so the thumbstick can no
+        // longer change the participant's position; thumbstick left/right snap-turn still works.
+        function setMovementLocked(locked) {
+            movementLocked = locked;
+            const teleportation = window.xrHelper && window.xrHelper.teleportation;
+            if (!teleportation) return; // no WebXR support (e.g. desktop browser)
+            if (locked) {
+                teleportation.removeFloorMesh(ground);
+            } else {
+                teleportation.addFloorMesh(ground);
+            }
+            teleportation.backwardsMovementEnabled = !locked;
+        }
         var messageBox = null;
         var near = null;
         var camera = null;
@@ -208,6 +223,10 @@
             //console.log("xr"); 
             //console.log(xr); 
             xr.pointerSelection.laserPointerDefaultColor = new BABYLON.Color3(1, 1, 0); //....
+            window.xrHelper = xr;
+            // Lock the participant's position (teleport and backward step) but keep snap-turn
+            // and head rotation. Call setMovementLocked(false) to allow moving again.
+            setMovementLocked(true);
 
             /*
             scene.debugLayer.show({
