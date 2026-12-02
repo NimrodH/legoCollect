@@ -89,6 +89,28 @@ finished (`saveNoDecision()` in `students.js`). Sent to `POST /users` with
 - Fields: `user` (participant ID, without the part name), `group`, `completedModelCount`
   (Number of completed man/dog stages), `time` (Number, ms), `resultType` (always `NO`).
 
+### Reconnecting Claude to AWS (`claude-agent` user)
+
+Claude reads these tables through the AWS MCP connector, signed in as the IAM user
+`claude-agent`. When Claude reports that the connection "was invalidated", sign it in again:
+
+1. **Tab 1, AWS console:** in the same browser, open https://console.aws.amazon.com/ and sign
+   in as `claude-agent` (account ID, IAM user name `claude-agent`, its password).
+   - If you are signed in as another user (e.g. the administrator), either use
+     **Add session** in the account menu (top right) or **Sign out** first.
+2. **Claude:** open the connector's sign-in: type `/mcp` in the Claude Code session, or use
+   the composer's **+** menu, then **Connectors**, then **AWS MCP**, and choose to reconnect.
+   An AWS page "Authorize using an active session" opens in a second tab.
+3. **Tab 2, authorization page:** click **Refresh** so it picks up the `claude-agent` session.
+   If several sessions are open, click **Back to active sessions** and choose `claude-agent`.
+4. Click **Continue to sign in** and finish the steps shown.
+5. Back in Claude, say that you reconnected, and Claude checks that the connector works.
+
+Forgot the password? Sign in as the administrator, open **IAM**, then **Users**, then
+**claude-agent**, then **Security credentials**, then **Manage console access**, and set a new
+password. AWS never shows an existing password. `claude-agent` needs at least read access to
+DynamoDB and API Gateway.
+
 ### Tables not used by this app
 
 In the same account, `lego_couples` (routes `/couple`, `/lego_getCouple`), `modelStagesTable`
