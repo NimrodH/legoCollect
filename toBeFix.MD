@@ -59,11 +59,15 @@ the rest → cleanup (section D) and the doc fixes (section C).
   `getModel(label)` (`students.js:802`), which returns the first M1/M2 ever created — in A/C an old
   completed one → wrong step number and a missing picture (e.g. `man12.JPG`). Use
   `this.activeRepeatedModels[label]` for groups A–D.
+  - **Fixed (2026-12-02):** `reportDelete` uses `activeRepeatedModels` when `usesModelPair()`.
 - **B6. ID / group input not checked.**
   - Continue is enabled on any text change, even after erasing (`messages.js:190`, `:317`).
   - Empty or unknown group → no models and `runPart()` never runs (`students.js:313`): stuck.
     Accept only A–D (one letter).
   - The ID keypad has digits only, so test ID `test` cannot be typed in VR (`999` works).
+  - **Fixed (2026-12-02):** Continue is enabled only for a non-blank ID and for one group letter
+    A–D (lower case accepted); both values are trimmed, the group upper-cased. The keypad was
+    left digits-only — use `999` for the preview in VR.
 - **B7. Model data load failure blocks the session.** If `/model` fails, `loadModelData()`
   returns undefined and `initSession` crashes with no message. Check and show a message / retry.
 - **B8. Data format for analysis.** In `lego_users` all values are Strings (`actionId` sorts

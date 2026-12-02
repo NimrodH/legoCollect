@@ -809,7 +809,10 @@ class Session {
             mName = currentModel.metadata.modelName;
         } else {
             let nextModelLabel = this.modelInConnectedStage[this.connectedStage];
-            let nextModel = getModel(nextModelLabel);
+            // Groups A-D: use the current pair, not an older completed model.
+            let nextModel = this.usesModelPair()
+                ? this.activeRepeatedModels[nextModelLabel]
+                : getModel(nextModelLabel);
             step = nextModel.metadata.numOfBlocks;
             mName = nextModel.metadata.modelName;
             msg = "Please do again step " + (step + 1) + " in Model (" + nextModel.metadata.modelTitle + ")";

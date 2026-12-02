@@ -187,7 +187,8 @@ class Messages {
         inputTextArea.top = "-120px";
         inputTextArea.height = "70px";
         inputTextArea.width = "200px";
-        inputTextArea.onTextChangedObservable.add(() => this.nextButton.isEnabled = true);
+        // Continue only when an ID was typed (not after erasing it).
+        inputTextArea.onTextChangedObservable.add(() => this.nextButton.isEnabled = inputTextArea.text.trim() !== "");
         this.advancedTexture.addControl(inputTextArea);
 
         const keyboard = new BABYLON.GUI.VirtualKeyboard("vkb");
@@ -202,7 +203,7 @@ class Messages {
 
     doneEditID() {
         let idInputfield = this.advancedTexture.getControlByName("id");
-        let theId = idInputfield.text;
+        let theId = idInputfield.text.trim();
         //console.log("theId: " + theId);
         if (theId == "record") {
             ///no session. will continue in showModel2record when we will return "record"
@@ -314,7 +315,8 @@ class Messages {
         inputTextArea.top = "-120px";
         inputTextArea.height = "70px";
         inputTextArea.width = "200px";
-        inputTextArea.onTextChangedObservable.add(() => this.nextButton.isEnabled = true);
+        // Continue only for one of the groups A-D; any other text would leave the session stuck.
+        inputTextArea.onTextChangedObservable.add(() => this.nextButton.isEnabled = /^[A-D]$/.test(inputTextArea.text.trim().toUpperCase()));
         this.advancedTexture.addControl(inputTextArea);
 
         const keyboard = new BABYLON.GUI.VirtualKeyboard("vkb");
@@ -329,7 +331,7 @@ class Messages {
 
     doneEditGroup() {
         let idInputfield = this.advancedTexture.getControlByName("group");
-        let theGroup = idInputfield.text;
+        let theGroup = idInputfield.text.trim().toUpperCase();
         currentSession.group = theGroup;
         this.advancedTexture.removeControl(idInputfield);
         idInputfield.dispose();
