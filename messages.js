@@ -43,11 +43,34 @@ class Messages {
         text1.height = "600px"
         this.advancedTexture.addControl(text1);
 
+        // Hidden teacher button on the upper side of the green box: lets the participant
+        // move again (see setMovementLocked in index.html). It has no background or border,
+        // so it is invisible, and it works only after the training screens end (showConnect).
+        this.unlockMoveArmed = false;
+        this.unlockMoveButton = new BABYLON.GUI.Rectangle("unlockMoveButton");
+        this.unlockMoveButton.width = "300px";
+        this.unlockMoveButton.height = "120px";
+        this.unlockMoveButton.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_TOP;
+        this.unlockMoveButton.thickness = 0;
+        this.unlockMoveButton.color = "yellow";
+        this.unlockMoveButton.onPointerUpObservable.add(this.unlockMovement.bind(this));
+        this.advancedTexture.addControl(this.unlockMoveButton);///added after the text so it is on top
+
         addEventListener("reportClick", this.handleReportClick.bind(this))
         //this.advancedTexture.focusedControl = inputTextArea;///create bug
         //plane.isVisible = true;
         //plane.dispose();
 
+    }
+
+    unlockMovement() {
+        if (!this.unlockMoveArmed) {
+            return;
+        }
+        setMovementLocked(false);
+        // Short yellow outline so the teacher knows the click worked.
+        this.unlockMoveButton.thickness = 6;
+        setTimeout(() => { this.unlockMoveButton.thickness = 0; }, 1000);
     }
 
     handleReportClick(e) {
@@ -429,6 +452,7 @@ class Messages {
             this.nextButton.isEnabled = false;
         }
         currentSession.part = "training"
+        this.unlockMoveArmed = true;///training screens ended: the hidden unlock button works now
     }
 
     showExamA() {
