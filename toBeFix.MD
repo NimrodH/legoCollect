@@ -47,6 +47,8 @@ the rest → cleanup (section D) and the doc fixes (section C).
 - **B3. Babylon loaded from `preview.babylonjs.com`** (`index.html:12-23`) = daily preview build.
   A change there can break the live experiment overnight. Pin a fixed version
   (e.g. `https://cdn.babylonjs.com/v<version>/...`).
+  - **Fixed (2026-12-02):** commit `5b9d838` pins all Babylon scripts to
+    `https://cdn.babylonjs.com/v9.38.1/...`.
 - **B4. Groups A/B can build on the wrong model.** Both bases are visible and clickable; clicking
   the other model's dot switches `currentModel` (`lego1.js:1264`) and a correct block there still
   counts as a step. The step order then gets out of sync and a model can be "completed" with a
