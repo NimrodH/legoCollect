@@ -169,6 +169,16 @@ class Session {
         );
     }
 
+    // The model the participant must build on now (groups A-D, while
+    // reporting is on). Null when any model may be clicked.
+    expectedBuildModel() {
+        if (!this.usesModelPair() || !allowReport) {
+            return null;
+        }
+        const label = this.modelInConnectedStage[this.connectedStage];
+        return label ? this.activeRepeatedModels[label] || null : null;
+    }
+
     // Steps of one stage. A/B finish the whole man and then the whole dog;
     // C/D flip between them following REPEATED_PAIR_MODEL_SEQUENCE.
     // Test user 666 completes each of M1/M2 after only 2 blocks.

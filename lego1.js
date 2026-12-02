@@ -1215,6 +1215,19 @@ function doClickConnection(event) {
                 return;
             }
         }
+        ///groups A-D: refuse dots of a model that is not the one to build now,
+        ///otherwise a correct block there counts as a step and the order breaks
+        if (currentSession && currentSession.expectedBuildModel) {
+            const expectedModel = currentSession.expectedBuildModel();
+            if (expectedModel && modelBySphere(event.source) !== expectedModel) {
+                const nextStep = expectedModel.metadata.numOfBlocks + 1;
+                currentSession.doFbMessage(
+                    "יש להמשיך בבניית המודל " + expectedModel.metadata.modelTitle + " - שלב " + nextStep,
+                    "textures/" + expectedModel.metadata.modelName + nextStep + ".JPG"
+                );
+                return;
+            }
+        }
         doModelConnection(event.source);
         const reportClickEvent = new CustomEvent("reportClick", { detail: { action: "point", details: "on-model", newElement: event.source.parent } });
         dispatchEvent(reportClickEvent);

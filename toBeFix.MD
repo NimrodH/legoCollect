@@ -52,6 +52,9 @@ the rest → cleanup (section D) and the doc fixes (section C).
   counts as a step. The step order then gets out of sync and a model can be "completed" with a
   block missing. Fix: in `doClickConnection`, refuse dots of a model that is not the expected one
   (`modelInConnectedStage[connectedStage]`), with a message.
+  - **Fixed (2026-12-02):** `Session.expectedBuildModel()` (`students.js`) + a check in
+    `doClickConnection` (`lego1.js`) — a dot on the other model shows a message with the
+    expected model and step picture, and does not change `currentModel`.
 - **B5. Message after deleting a wrong block can point to an old model.** `reportDelete` uses
   `getModel(label)` (`students.js:802`), which returns the first M1/M2 ever created — in A/C an old
   completed one → wrong step number and a missing picture (e.g. `man12.JPG`). Use
