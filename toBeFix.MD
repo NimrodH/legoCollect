@@ -17,8 +17,8 @@ the rest → cleanup (section D) and the doc fixes (section C).
     so everything arrives as a String.
   - The route calls the Lambda **`lego_users_data`** (Node 14), whose deployed code does not write
     `modelOrder`.
-  - The Lambda **`lego_users`** (Node 18) runs exactly the code of `lego_users_index.mjs`
-    (writes `modelOrder`), already has API Gateway permission for `POST /users`, but **no route
+  - The Lambda **`lego_users`** (Node 18) runs the code that was in `lego_users_index.mjs`
+    (now only in git history; writes `modelOrder`), already has API Gateway permission for `POST /users`, but **no route
     calls it**.
   - Fix: add `"modelOrder": "$input.params('modelOrder')"` to the template, and either point
     `POST /users` to `lego_users` or add `modelOrder` to `lego_users_data`. Redeploy the
@@ -35,9 +35,6 @@ the rest → cleanup (section D) and the doc fixes (section C).
 - **A5. Old runtimes:** `lego_users_data`, `lego_api2db`, `lego_recordModel` on Node 14 (use the
   `aws-sdk` v2 that newer runtimes do not include); `lego_users` on Node 18. Both are out of AWS
   support; updates may be blocked later. Move to Node 20/22 with SDK v3.
-- **A6. Repo copy of the Lambda is stale:** `lego_users_data.mjs` in the repo is older than the
-  deployed `lego_users_data`. Save the real deployed code in the repo (one file per Lambda,
-  named after the Lambda).
 
 ## B. Bugs in the app
 
@@ -88,9 +85,7 @@ the rest → cleanup (section D) and the doc fixes (section C).
 
 ## C. Documentation fixes
 
-- README and CLAUDE.md say `lego_users_index.mjs` is the source of `lego_users_data`. Wrong: it is
-  the code of the **unused** Lambda `lego_users`. The route `/users` calls `lego_users_data`.
-  Also explain the mapping template (A1) in the README "Data saved in AWS" section.
+- Explain the mapping template (A1) in the README "Data saved in AWS" section.
 
 ## D. Unused code (cleanup candidates)
 
@@ -109,7 +104,7 @@ the rest → cleanup (section D) and the doc fixes (section C).
 - `messages.js`: `showPic`, exam screens (`showExamA/B`, `showLastScreen`), `currentFbMessage`,
   take-pictures mode, group E/H texts.
 - Repo files: `lego_‏‏index.html`, `‏‏red.JPG` / `‏‏red.png`, `textures/man6-11  old/`,
-  stale `lego_users_data.mjs`, one-off `update-model-names.sh` / `.js`.
+  one-off `update-model-names.sh` / `.js`.
 - AWS (not used by this app — check before deleting):
   - Lambda `lego_users` (unless used for fix A1).
   - `table` parameter sent to `POST /model`.

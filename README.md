@@ -76,8 +76,8 @@ Logging starts when the participant starts building the first model in groups A�
 | `part` | `training` for the current flow |
 
 The page also sends `modelOrder` (which repeated man/dog stage, 1, 2, …), but the deployed
-`lego_users_data` Lambda does not store it: no row in the table has it. The `lego_users_index.mjs`
-source in this repo does store it, so it would appear after that source is deployed.
+`lego_users_data` Lambda does not store it: no row in the table has it. The unused
+`lego_users` Lambda in AWS does store it, so it would appear if the route called that one.
 
 ### At the end: the decision (`lego_user_results`)
 
@@ -136,7 +136,7 @@ but a local server is more reliable.)
 - `students.js` — session, groups, stages, rewards, logging
 - `messages.js` — on-screen flow and texts (Hebrew)
 - `textures/` — step pictures and skyboxes
-- `lego_users_index.mjs` — source for the `lego_users_data` AWS Lambda, which writes to `lego_users` and `lego_user_results` (deployed separately in AWS; see [Data saved in AWS](#data-saved-in-aws))
+- `server_backup/` — copies of the AWS Lambdas this app uses, the table structures and the API mapping templates (editing them does not change AWS; see [Data saved in AWS](#data-saved-in-aws))
 - `update-model-names.sh` / `.js` — one-off DynamoDB maintenance scripts
 
 Exported participant results go in `data/`, which is not committed.

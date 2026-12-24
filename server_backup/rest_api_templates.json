@@ -1,0 +1,26 @@
+{
+  "api": "logorest (9ewp86ps3e)",
+  "stage": "development",
+  "region": "us-east-1",
+  "integrationType": "AWS (not proxy)",
+  "requestTemplates": {
+    "GET /model": {
+      "lambda": "lego_api2db",
+      "application/json": "{\n\"step\": \"$input.params('myStep')\"\n}"
+    },
+    "POST /model": {
+      "lambda": "lego_recordModel",
+      "application/json": "{\n    \"table\": \"$input.params('table')\",\n    \"step\": \"$input.params('step')\",\n    \"color\": \"$input.params('color')\",\n    \"destBlock\": \"$input.params('destBlock')\",\n    \"destPoint\": \"$input.params('destPoint')\",\n    \"rotation\": \"$input.params('rotation')\",\n    \"srcPoint\": \"$input.params('srcPoint')\",\n    \"type\": \"$input.params('type')\",\n    \"modelName\": \"$input.params('modelName')\"\n}"
+    },
+    "POST /users": {
+      "lambda": "lego_users_data",
+      "application/json": "{\r\n    \"requestType\": \"$input.params('requestType')\",\r\n    \"ActionDetails\": \"$input.params('ActionDetails')\",\r\n    \"actionId\": \"$input.params('actionId')\",\r\n    \"ActionType\": \"$input.params('ActionType')\",\r\n    \"block\": \"$input.params('block')\",\r\n    \"group\": \"$input.params('group')\",\r\n    \"model\": \"$input.params('model')\",\r\n    \"part\": \"$input.params('part')\",\r\n    \"step\": \"$input.params('step')\",\r\n    \"time\": \"$input.params('time')\",\r\n    \"user\": \"$input.params('user')\",\r\n    \"completedModelCount\": \"$input.params('completedModelCount')\",\r\n    \"experimentId\": \"$input.params('experimentId')\"\r\n}"
+    }
+  },
+  "responseHeaders": {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+    "Access-Control-Allow-Methods": "POST, or GET for GET /model"
+  }
+}

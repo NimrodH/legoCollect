@@ -43,9 +43,9 @@ Test user IDs (typed on the first screen):
   NO decision (`saveNoDecision`).
 - `messages.js` — on-screen flow and texts (Hebrew), group/ID input, reward screens.
 - `textures/` — step pictures (`man1.JPG`…`dog11.JPG`, etc.) and skybox images.
-- `lego_users_index.mjs` — source of the AWS Lambda (Node, SDK v3) that writes to
-  `lego_users` and `lego_user_results`. **Editing it here does not deploy it**; it must be
-  pasted/deployed in the AWS Lambda console. `lego_users_data.mjs` is the older version.
+- `server_backup/` — copies of the AWS Lambdas this app uses, as they ran on 2026-12-24, with the
+  table structures and API mapping templates. **Editing them here does not deploy them**; after a
+  change in AWS, update the copy.
 - `update-model-names.sh` / `.js` — one-off DynamoDB maintenance scripts (Sman→man, Scat→dog).
 - `lego_‏‏index.html`, `‏‏red.*`, `textures/man6-11  old/` — old copies; not used by the app.
 

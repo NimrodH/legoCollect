@@ -1,0 +1,83 @@
+{
+  "lego_recordModel": {
+    "KeySchema": [
+      {
+        "AttributeName": "step",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "modelName",
+        "KeyType": "RANGE"
+      }
+    ],
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "modelName",
+        "AttributeType": "S"
+      },
+      {
+        "AttributeName": "step",
+        "AttributeType": "S"
+      }
+    ],
+    "BillingMode": "PROVISIONED",
+    "ProvisionedThroughput": {
+      "ReadCapacityUnits": 1,
+      "WriteCapacityUnits": 1
+    }
+  },
+  "lego_users": {
+    "KeySchema": [
+      {
+        "AttributeName": "user",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "actionId",
+        "KeyType": "RANGE"
+      }
+    ],
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "actionId",
+        "AttributeType": "S"
+      },
+      {
+        "AttributeName": "user",
+        "AttributeType": "S"
+      }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "ProvisionedThroughput": {
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    }
+  },
+  "lego_user_results": {
+    "KeySchema": [
+      {
+        "AttributeName": "user",
+        "KeyType": "HASH"
+      },
+      {
+        "AttributeName": "time",
+        "KeyType": "RANGE"
+      }
+    ],
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "time",
+        "AttributeType": "N"
+      },
+      {
+        "AttributeName": "user",
+        "AttributeType": "S"
+      }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "ProvisionedThroughput": {
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    }
+  }
+}

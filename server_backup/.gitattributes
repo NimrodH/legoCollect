@@ -1,0 +1,2 @@
+# keep the exact bytes that AWS runs
+lambdas/* -text
