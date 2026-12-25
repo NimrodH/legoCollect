@@ -22,7 +22,7 @@ These settings are shared by all the LEGO programs that use the same API and tab
   2. API Gateway `logorest`, stage `development`, method `POST /model`: rate 0, burst 0. Alone it is not reliable: a few requests still pass.
 - **To record a model**, remove both settings (they take up to a minute to work), save, and then set both again.
 - **Request limits:** 50 per second, burst 100, on `logorest` (stage `development`), for all the programs together. Before that it had 10000 and 5000. Refused requests are not sent again, so raise the limits before running a very large group.
-- **Point-in-time recovery** is on for `lego_recordModel` and `lego_users`: any moment in the last 35 days, not before 2026-12-25 06:48 UTC. A restore creates a new table, and the data must then be copied back.
+- **Point-in-time recovery** is on for `lego_recordModel`, `lego_users` and `lego_user_results`: any moment in the last 35 days, not before 2026-12-25 06:48 UTC (07:06 UTC for `lego_user_results`). A restore creates a new table, and the data must then be copied back.
 
 ## Restoring a function
 
