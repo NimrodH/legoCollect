@@ -32,7 +32,7 @@ to Lambda functions that read and write DynamoDB tables. The URLs are in `lego1.
 | Route | Lambda | Table | Used for |
 |-------|--------|-------|----------|
 | `GET /model` | `lego_api2db` | `lego_recordModel` | read the model recipes when a session starts |
-| `POST /model` | `lego_recordModel` | `lego_recordModel` | write a recipe (record mode only) |
+| `POST /model` | `lego_recordModel` | `lego_recordModel` | write a recipe (record mode only). **Blocked in AWS**: see [Protection](server_backup/README.md#protection-set-in-aws-on-2026-12-25) |
 | `POST /users` | `lego_users_data` | `lego_users` and `lego_user_results` | log participant actions and the final result |
 
 ### Before the run: model recipes (`lego_recordModel`)

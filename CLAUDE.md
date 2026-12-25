@@ -45,7 +45,8 @@ Test user IDs (typed on the first screen):
 - `textures/` — step pictures (`man1.JPG`…`dog11.JPG`, etc.) and skybox images.
 - `server_backup/` — copies of the AWS Lambdas this app uses, as they ran on 2026-12-24, with the
   table structures and API mapping templates. **Editing them here does not deploy them**; after a
-  change in AWS, update the copy.
+  change in AWS, update the copy. Saving models (`POST /model`) is blocked in AWS and the API has
+  request limits: see "Protection" in `server_backup/README.md`.
 - `update-model-names.sh` / `.js` — one-off DynamoDB maintenance scripts (Sman→man, Scat→dog).
 - `lego_‏‏index.html`, `‏‏red.*`, `textures/man6-11  old/` — old copies; not used by the app.
 
