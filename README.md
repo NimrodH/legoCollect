@@ -116,6 +116,10 @@ DynamoDB and API Gateway.
 In the same account, `lego_couples` (routes `/couple`, `/lego_getCouple`), `modelStagesTable`
 and `modelStep` are left from older versions. `cs_*` and `PendingRetries` belong to other projects.
 
+## Recording a model
+
+The steps for recording or changing a model (for researchers) are in [record_model.MD](https://github.com/NimrodH/legoBuyCellCollor/blob/master/record_model.MD), in the `legoBuyCellCollor` project. All the LEGO programs share the recorded models.
+
 ## Run locally
 
 No build and no installs — static files only.
