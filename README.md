@@ -7,6 +7,11 @@ Lego-like models (a man and a dog) block by block, following step pictures. Afte
 completed stage they are offered a smaller reward and decide whether to build another stage
 (YES) or stop (NO). Every action is logged to AWS DynamoDB.
 
+## See the results
+
+- **Results app:** https://legoviewer.netlify.app/ (the password is in 1Password)
+- **Tables to look for:** `lego_user_results` (the final decision of each participant) and `lego_users` (every action during the run)
+
 ## Experiment groups
 
 | Group | Order of building | Completed models |
