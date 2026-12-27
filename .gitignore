@@ -2,3 +2,6 @@
 
 # Exported participant results (DynamoDB CSV exports) - never commit
 data/
+# Word files stay local
+*.doc
+*.docx
